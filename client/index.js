@@ -59,7 +59,7 @@
 
 
 // const typed = new Typed('.multiple-text', {
-//     strings: ['MERN Stack Developer', 'React Developer'],
+//     strings: ['Full Stack Developer', 'AI Engineer'],
 //     typeSpeed: 100,
 //     backSpeed: 80,
 //     typeDelay: 1000,
@@ -269,7 +269,7 @@ ScrollReveal().reveal('.home-content h1 , .about-img', { origin: 'left' });
 ScrollReveal().reveal('.about-content', { origin: 'right' });
 
 const typed = new Typed('.multiple-text', {
-    strings: ['MERN Stack Developer', 'React Developer'],
+    strings: ['Full Stack Developer', 'AI Engineer'],
     typeSpeed: 100,
     backSpeed: 80,
     typeDelay: 1000,
