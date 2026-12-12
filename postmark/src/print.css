@@ -279,12 +279,10 @@ small,
   text-transform: uppercase;
 }
 .place {
-  position: absolute;
-  right: 4.5%;
-  top: calc(5svh - 13px);
+  margin-left: auto;
+  margin-right: clamp(28px, 4vw, 60px);
   gap: 9px;
-  transform: translateX(-150px);
-  min-height: 26px;
+  padding-bottom: 2px;
 }
 .place svg {
   width: 17px;
@@ -958,30 +956,6 @@ article.page {
     top: 44%;
     font-size: 5.2vw;
   }
-  nav {
-    gap: 1px;
-    bottom: calc(18px + env(safe-area-inset-bottom));
-    padding: 5px;
-    border-radius: 15px;
-  }
-  nav a {
-    min-width: clamp(37px, 11vw, 49px);
-    height: 44px;
-    padding: 0 10px;
-    font-size: 13px;
-  }
-  nav a:last-child {
-    margin-left: 2px;
-  }
-  nav a:last-child:not([aria-current]) span {
-    display: none;
-  }
-  nav a:focus-visible:not([aria-current]) span {
-    display: none;
-  }
-  nav svg {
-    width: 19px;
-  }
   .chapter {
     padding: 45px 0 110px;
   }
@@ -992,7 +966,7 @@ article.page {
     font-size: 10px;
   }
   .stage {
-    padding: 28px 0 94px;
+    padding: 24px 0 var(--dock-space);
   }
   .post {
     grid-template-columns: 1fr;
@@ -1001,7 +975,7 @@ article.page {
   }
   .slip {
     grid-row: 1;
-    width: min(73vw, 33svh);
+    width: min(69vw, 31svh);
   }
   .copy {
     grid-row: 2;
@@ -1193,22 +1167,22 @@ article.page {
     font-size: min(4.65vw, 3svh);
   }
   .waris {
-    width: 55svh;
+    width: min(60svh, calc(100svh - 38vw - 128px));
     bottom: -4svh;
   }
   .flight {
-    top: 49%;
-    font-size: 4.5vw;
+    top: calc(144px + min(38vw, 27svh));
+    font-size: min(4.5vw, 2.6svh);
   }
   .stage {
     padding-top: 16px;
-    padding-bottom: 86px;
+    padding-bottom: var(--dock-space);
   }
   .post {
-    grid-template-rows: 38% 62%;
+    grid-template-rows: 41% 59%;
   }
   .slip {
-    width: 26svh;
+    width: 27svh;
   }
   .copy h2 {
     font-size: 44px;
@@ -1259,14 +1233,6 @@ article.page {
   }
   .actions .pill {
     padding: 8px 10px;
-  }
-}
-@media (max-height: 560px) {
-  .track {
-    height: 2240px;
-  }
-  .stage {
-    min-height: 560px;
   }
 }
 @media (max-width: 370px) {
@@ -1333,7 +1299,7 @@ nav a:not([aria-current], :last-child):hover span {
     height: 49%;
   }
   .stampFoot {
-    font-size: min(5vw, 2.4vh);
+    font-size: min(5vw, 2.4svh);
   }
 }
 @media (max-width: 760px) and (min-aspect-ratio: 3/4) {
@@ -1343,35 +1309,6 @@ nav a:not([aria-current], :last-child):hover span {
   .waris {
     bottom: -3svh;
     width: 51svh;
-  }
-}
-@media (max-width: 760px) and (orientation: landscape) {
-  .poster h1 {
-    top: 78px;
-  }
-  .poster h1 b {
-    font-size: 132px;
-  }
-  .poster .role {
-    top: 225px;
-    font-size: 18px;
-  }
-  .poster .waris {
-    width: 300px;
-    bottom: -35px;
-  }
-  .poster .flight {
-    top: 54%;
-    width: 114px;
-    font-size: 21px;
-  }
-}
-@media (max-height: 560px) {
-  html:has(.landing) {
-    scroll-snap-type: none;
-  }
-  .stage {
-    min-height: 560px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1700,31 +1637,11 @@ article.page {
   .bio figure {
     max-width: 268px;
   }
-  nav {
-    max-width: calc(100vw - 16px);
-  }
-  nav a {
-    min-width: 0;
-    padding: 0 9px;
-    flex-shrink: 0;
-  }
-  nav a[aria-current] span {
-    margin-left: 6px;
-  }
   .chapter {
     padding-bottom: calc(112px + env(safe-area-inset-bottom));
   }
   #experience .topline span {
     display: block;
-  }
-}
-@media (max-width: 399px) {
-  nav a {
-    width: clamp(39px, 11.8vw, 46px);
-    padding: 0;
-  }
-  nav a span {
-    display: none;
   }
 }
 @media (max-width: 360px) {
@@ -1804,24 +1721,6 @@ article.page {
   }
 }
 @media (max-width: 760px) and (max-height: 760px) {
-  .bio {
-    display: block;
-  }
-  .bio figure {
-    float: right;
-    margin: 0 0 8px 14px;
-    width: 31%;
-    padding: 5px;
-  }
-  .bio figcaption {
-    font-size: 14px;
-  }
-  .bio h2 {
-    font-size: 9vw;
-  }
-  .stats {
-    clear: both;
-  }
   .employer h2 {
     font-size: 14vw;
   }
@@ -1933,14 +1832,349 @@ article.page {
     top: -6px;
   }
 }
-@media (max-height: 490px) and (orientation: landscape) {
-  .landing nav {
-    bottom: 8px;
+
+/* Keep touch targets stationary as the active chapter changes. */
+@media (max-width: 760px), (orientation: landscape) and (max-height: 560px) {
+  :root {
+    --dock-bottom: max(12px, env(safe-area-inset-bottom));
+    --dock-space: calc(70px + var(--dock-bottom));
   }
-  .landing nav a {
-    height: 36px;
+  html:has(.landing) {
+    scroll-snap-type: none;
   }
-  .landing nav {
+  nav {
+    bottom: var(--dock-bottom);
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    width: min(398px, calc(100vw - 20px));
+    gap: 2px;
+    padding: 5px;
+    border-radius: 16px;
+    transition:
+      opacity 0.18s,
+      translate 0.22s var(--ease);
+  }
+  nav a,
+  nav a:last-child {
+    height: 44px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+  }
+  nav a span {
+    display: none;
+  }
+  nav svg {
+    width: 20px;
+  }
+  nav a:active,
+  .pill:active,
+  .directory a:active {
+    transform: scale(0.95);
+  }
+  body:has(form :is(input, textarea):focus) nav:not(:focus-within) {
+    translate: 0 12px;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .directory {
+    padding: 0;
+    justify-content: space-between;
+    gap: 0;
+  }
+  .directory a {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    flex: 1;
+    border: 0;
+    position: relative;
+  }
+  .directory a::after {
+    content: "";
+    position: absolute;
+    inset: auto 8% 1px;
+    height: 3px;
+    background: currentColor;
+    transform: scaleX(0);
+    transition: transform 0.25s var(--ease);
+  }
+  .directory a[aria-current]::after {
+    transform: scaleX(1);
+  }
+  .copy p {
+    max-width: 44ch;
+    text-wrap: pretty;
+  }
+  .copy .actions {
+    gap: clamp(9px, 3vw, 18px);
+  }
+  .actions a,
+  .demo button,
+  .social a,
+  .career-link {
+    min-height: 44px;
+  }
+  .copy {
+    transition-duration: 0.12s;
+  }
+  .chosen .copy {
+    transition:
+      opacity 0.24s 0.04s,
+      transform 0.32s var(--ease);
+  }
+  .demo code {
+    overflow-wrap: anywhere;
+  }
+  .social {
+    margin-top: 6px;
+  }
+  .service p {
+    margin-top: 0;
+  }
+  #services .topline,
+  #contact .topline {
+    margin-bottom: 26px;
+  }
+  #services,
+  #contact {
+    padding-top: 28px;
+  }
+  .letter {
+    gap: 18px;
+  }
+  .email {
+    margin-top: 18px;
+  }
+  form button.pill {
+    width: 100%;
+    justify-content: center;
+  }
+}
+@media (hover: none) {
+  nav a:hover,
+  .pill:hover {
+    transform: none;
+  }
+  nav a:not([aria-current], :last-child):hover {
+    background: transparent;
+  }
+  .directory a:hover {
+    text-decoration: none;
+  }
+  .deck {
+    touch-action: pan-y pinch-zoom;
+  }
+}
+@media (max-width: 760px) and (orientation: portrait) {
+  .bio {
+    grid-template-columns: 1fr min(37vw, 19svh);
+    gap: 12px;
+  }
+  .bio > div {
+    display: contents;
+  }
+  .bio figure {
+    width: 100%;
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .bio figcaption {
+    font-size: clamp(13px, 3.6vw, 19px);
+  }
+  .bio h2 {
+    grid-area: 1 / 1;
+    font-size: min(15vw, 9svh);
+    line-height: 1.04;
+  }
+  .bio p,
+  .bio .career-link {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+  .bio p {
+    font-size: clamp(15px, 4.1vw, 18px);
+    line-height: 1.5;
+  }
+  .bio .career-link {
+    justify-self: start;
+  }
+  .stats {
+    gap: 16px;
+    font-size: clamp(34px, 10vw, 48px);
+  }
+  .stats small {
+    font-size: clamp(10px, 2.7vw, 12px);
+  }
+  .copy h2 {
+    font-size: clamp(36px, 7.6svh, 80px);
+  }
+  .copy .actions a:not(.pill) {
+    font-size: clamp(13px, 3.6vw, 16px);
+  }
+}
+@media (orientation: landscape) and (max-height: 560px) {
+  :root {
+    --side: max(4vw, env(safe-area-inset-left));
+    --rail: calc(68px + env(safe-area-inset-right));
+  }
+  nav {
+    left: auto;
+    right: calc(8px + env(safe-area-inset-right));
+    transform: none;
+    bottom: max(8px, env(safe-area-inset-bottom));
+    height: min(346px, calc(100svh - 16px - env(safe-area-inset-bottom)));
+    width: 52px;
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(7, minmax(0, 1fr));
     padding: 4px;
+  }
+  nav a,
+  nav a:last-child {
+    height: 100%;
+  }
+  header,
+  .landing header,
+  .stage,
+  .page {
+    width: calc(100% - var(--side) - var(--rail));
+    margin-left: var(--side);
+  }
+  header,
+  .landing header {
+    height: 15svh;
+    left: 0;
+  }
+  .place,
+  .scroll,
+  .signature,
+  .number,
+  .stage .topline {
+    display: none;
+  }
+  #home {
+    min-height: 0;
+  }
+  .poster h1 {
+    top: 26%;
+    width: 52%;
+    left: var(--side);
+  }
+  .poster h1 span {
+    font-size: 8svh;
+    top: -0.95em;
+  }
+  .poster h1 b {
+    font-size: min(19vw, 30svh);
+    transform: none;
+  }
+  .poster .role {
+    left: var(--side);
+    top: 61%;
+    width: 52%;
+    text-align: center;
+    font-size: min(2.6vw, 4.8svh);
+  }
+  .role br {
+    display: none;
+  }
+  .poster .waris {
+    left: calc(78% - var(--rail) / 2);
+    width: min(43vw, 86svh);
+    bottom: -6svh;
+  }
+  .range {
+    height: 26%;
+  }
+  .poster .flight {
+    top: 16%;
+    right: 42%;
+    width: 14svh;
+    font-size: 4svh;
+  }
+  .stage {
+    padding: 0 0 max(8px, env(safe-area-inset-bottom));
+    grid-template-rows: 1fr auto;
+  }
+  .post {
+    grid-template-columns: 57% 39%;
+    grid-template-rows: 1fr;
+    gap: 4%;
+  }
+  .copy,
+  .slip {
+    grid-row: 1;
+  }
+  .slip {
+    width: min(90%, 51svh);
+  }
+  .stampFoot {
+    font-size: 4svh;
+  }
+  .copy h2 {
+    font-size: min(7vw, 11svh);
+  }
+  .copy h3 {
+    margin: 4px 0;
+    font-size: clamp(15px, 4.8svh, 22px);
+  }
+  .copy p,
+  .copy strong {
+    font-size: clamp(13px, 3.6svh, 16px);
+    line-height: 1.32;
+    margin-top: 4px;
+  }
+  .copy .actions {
+    margin-top: 7px;
+    gap: 10px;
+  }
+  .copy .actions a {
+    padding: 6px 0;
+    min-height: 38px;
+    font-size: 13px;
+    gap: 3px;
+  }
+  .copy .actions .pill {
+    padding-inline: 9px;
+  }
+  .directory {
+    font-size: 14px;
+  }
+  .chapter {
+    padding-block: 32px;
+  }
+}
+.swipe-hint {
+  display: none;
+}
+@media (hover: none) and (pointer: coarse) {
+  .stage .collection {
+    display: none;
+  }
+  .stage .swipe-hint {
+    display: inline;
+  }
+}
+@media (orientation: portrait) and (max-height: 550px) {
+  .stage .topline {
+    display: none;
+  }
+  .stage {
+    grid-template-rows: 1fr auto;
+    padding-top: 0;
+  }
+  .post {
+    grid-template-rows: 36% 64%;
+  }
+  .slip {
+    width: 22svh;
+  }
+  .copy h2 {
+    font-size: 30px;
+  }
+  .copy h3,
+  .copy p,
+  .copy .actions {
+    margin-top: 4px;
   }
 }

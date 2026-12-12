@@ -37,10 +37,13 @@ const reduced = matchMedia("(prefers-reduced-motion:reduce)");
 const root = document.documentElement;
 const hero = document.querySelector<HTMLElement>(".poster");
 const cards = [...document.querySelectorAll<HTMLElement>(".post")];
+const slips = cards.map((card) => card.querySelector<HTMLElement>(".slip")!);
 const track = document.querySelector<HTMLElement>(".track");
 const tabs = [...document.querySelectorAll<HTMLAnchorElement>(".directory a")];
 let active = -1,
   selected = -1,
+  lastPosition = -1,
+  lastLift = -1,
   queued = false;
 const limit = (value: number) => Math.min(1, Math.max(0, value));
 function update() {
@@ -60,11 +63,13 @@ function update() {
         : link.removeAttribute("aria-current"),
     );
   }
-  if (hero)
-    hero.style.setProperty(
-      "--lift",
-      String(reduced.matches ? 0 : limit(scrollY / hero.clientHeight)),
-    );
+  if (hero) {
+    const lift = reduced.matches ? 0 : limit(scrollY / hero.clientHeight);
+    if (lastLift !== lift) {
+      lastLift = lift;
+      hero.style.setProperty("--lift", String(lift));
+    }
+  }
   if (!track) return;
   const box = track.getBoundingClientRect();
   const step = box.height / cards.length;
@@ -82,8 +87,10 @@ function update() {
       card.classList.toggle("chosen", j === index);
     });
   }
-  if (box.bottom < 0 || box.top > innerHeight) return;
-  cards.forEach((card, i) => {
+  const frame = reduced.matches ? index : position;
+  if (box.bottom < 0 || box.top > innerHeight || lastPosition === frame) return;
+  lastPosition = frame;
+  slips.forEach((slip, i) => {
     const past = limit((position - i - 0.18) / 0.64),
       future = Math.max(0, i - position);
     const a = reduced.matches
@@ -92,7 +99,6 @@ function update() {
         : 0
       : past * past * (3 - 2 * past);
     const f = reduced.matches ? Math.max(0, i - index) : future;
-    const slip = card.querySelector<HTMLElement>(".slip")!;
     slip.style.transform =
       "translate3d(" +
       (-a * 108 + f * 2.5) +
@@ -116,6 +122,37 @@ function tick() {
 }
 if (chapters.length) {
   const dock = document.querySelector("nav")!;
+  const deck = document.querySelector<HTMLElement>(".deck")!;
+  let start: Touch | undefined;
+  deck.addEventListener(
+    "touchstart",
+    (event) => {
+      start = event.touches.length === 1 ? event.touches[0] : undefined;
+    },
+    { passive: true },
+  );
+  deck.addEventListener("touchcancel", () => {
+    start = undefined;
+  });
+  deck.addEventListener(
+    "touchend",
+    (event) => {
+      const origin = start;
+      start = undefined;
+      if (
+        !origin ||
+        event.touches.length ||
+        (window.visualViewport?.scale ?? 1) !== 1
+      )
+        return;
+      const end = event.changedTouches[0];
+      const dx = end.clientX - origin.clientX;
+      const dy = end.clientY - origin.clientY;
+      if (Math.abs(dx) < Math.max(52, 1.6 * Math.abs(dy))) return;
+      tabs[selected + Math.sign(-dx)]?.click();
+    },
+    { passive: true },
+  );
   document.querySelectorAll("#skills summary").forEach((summary) => {
     summary.addEventListener("click", () => {
       requestAnimationFrame(() => {
