@@ -1,0 +1,76 @@
+.demo {
+  padding: clamp(24px, 3vw, 45px);
+  background: #fffcf5;
+  box-shadow: 0 8px 25px #20170012;
+  border-top: 9px solid var(--accent);
+}
+.demo > .micro {
+  margin-bottom: 30px;
+}
+.demo p {
+  font-size: 16px;
+}
+.demo code {
+  display: block;
+  background: var(--paper);
+  padding: 18px;
+  font: 15px/1.8 monospace;
+  margin: 16px 0;
+}
+.demo del {
+  color: #bb2812;
+}
+.modes,
+.choices {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+.modes button,
+.choices button {
+  padding: 10px 14px;
+  border: 1px solid;
+  flex: 1;
+  font-size: 15px;
+}
+.modes [aria-pressed="true"],
+.choices button:hover {
+  color: white;
+  background: var(--ink);
+}
+.blackout {
+  position: relative;
+}
+.blackout:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  transition: transform 0.5s var(--ease);
+  transform-origin: right;
+}
+.shown .blackout:after {
+  transform: scaleX(0);
+}
+#voice .pill {
+  margin-top: 24px;
+}
+.sound {
+  display: flex;
+  align-items: center;
+  height: 100px;
+  gap: 1%;
+  margin: 24px 0;
+}
+.sound i {
+  width: 1%;
+  background: var(--red);
+}
+.speaking i {
+  animation: sound 0.39s infinite alternate;
+}
+@keyframes sound {
+  to {
+    transform: scaleY(0.35);
+  }
+}

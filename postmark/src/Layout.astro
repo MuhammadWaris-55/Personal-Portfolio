@@ -1,0 +1,78 @@
+---
+import "@fontsource/anton/latin-400.css";
+import "@fontsource/caveat/latin-600.css";
+import "@fontsource-variable/dm-sans";
+import "@fontsource-variable/noto-nastaliq-urdu";
+import "./print.css";
+const { title, desc } = Astro.props;
+const cover = Astro.url.pathname === "/";
+const navigation = [
+  "Home",
+  "Work",
+  "About",
+  "Experience",
+  "Skills",
+  "Services",
+  "Contact",
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <title>{title} — WarisCodes</title>
+    <meta name="description" content={desc} />
+    <meta name="theme-color" content="#ffda39" />
+    <link rel="icon" href="/mark.svg" />
+  </head>
+  <body class:list={{ landing: cover }}>
+    <a href="#main" class="skip">
+      Skip to content
+    </a>
+    <header>
+      <a class="logo" href="/#home">
+        <img src="/mark.svg" alt="" width="43" height="35" />
+        WarisCodes
+      </a>
+      <a class="resume" href="/resume.pdf" target="_blank">
+        Résumé <i data-lucide="arrow-up-right"></i>
+      </a>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <nav aria-label="Main navigation">
+      {navigation.map((name, i) => (
+        <a
+          href={"/#" + name.toLowerCase()}
+          aria-current={i === (cover ? 0 : 1) ? "location" : undefined}
+          aria-label={name}
+          title={name}
+        >
+          <i
+            data-lucide={
+              [
+                "house",
+                "folders",
+                "user-round",
+                "briefcase-business",
+                "code-xml",
+                "layers",
+                "mail",
+              ][i]
+            }
+          ></i>
+          <span>{name}</span>
+        </a>
+      ))}
+    </nav>
+    <script>
+      import "./effects";
+    </script>
+  </body>
+</html>

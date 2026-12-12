@@ -1,0 +1,68 @@
+{
+  "AI & Voice": {
+    "Agents": [
+      "Coding agents",
+      "Agent workflows with human approval",
+      "Voice agents"
+    ],
+    "Models & APIs": ["LLM integration", "AI SDK integration"],
+    "Speech": ["Speech-to-text (Groq Whisper)", "Text-to-speech"]
+  },
+  "Frontend": {
+    "Languages": ["TypeScript", "JavaScript", "HTML5", "CSS3"],
+    "UI development": [
+      "React",
+      "Next.js",
+      "Tailwind CSS",
+      "shadcn/ui",
+      "Responsive design",
+      "State management"
+    ],
+    "Animation": ["Motion", "GSAP"]
+  },
+  "Backend": {
+    "Languages & runtimes": ["TypeScript", "JavaScript", "PHP", "Node.js"],
+    "APIs & jobs": [
+      "Express.js",
+      "REST API design",
+      "Middleware design",
+      "WebSockets",
+      "Job queues (pg-boss)"
+    ],
+    "Access control": [
+      "Authentication and authorization",
+      "Better Auth",
+      "JWT authentication"
+    ]
+  },
+  "Databases": {
+    "Relational": ["PostgreSQL", "Neon (PostgreSQL)", "MySQL", "Drizzle ORM"],
+    "Document": ["MongoDB", "Mongoose"],
+    "Design & queries": ["Database design", "MongoDB aggregation pipelines"]
+  },
+  "Tools": {
+    "Development": ["VS Code", "Git", "GitHub", "npm", "Bun", "Vite"],
+    "Automation & security": ["GitHub Actions", "Gitleaks"],
+    "Testing & validation": ["Postman", "Zod"],
+    "Web scraping": ["Firecrawl"]
+  },
+  "Integrations": {
+    "External services": [
+      "GitHub API (Octokit)",
+      "Telegram bots (Telegram Bot API)",
+      "Cloudinary"
+    ]
+  },
+  "Engineering": {
+    "Foundations": [
+      "Data structures and algorithms",
+      "Object-oriented programming"
+    ],
+    "Development": [
+      "CLI development",
+      "JSON processing",
+      "Performance optimization",
+      "Technical documentation"
+    ]
+  }
+}

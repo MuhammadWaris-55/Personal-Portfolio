@@ -1,0 +1,382 @@
+---
+import Layout from "../Layout.astro";
+import { projects, email, profile } from "../projects";
+import skills from "../skills.json";
+const services = [
+  [
+    "Full stack development",
+    "I build web products from the first screen to sign-in, data storage and deployment. I work primarily with React, Next.js and TypeScript.",
+  ],
+  [
+    "AI engineering",
+    "I connect language models to real tasks, from answering a question in Urdu to proposing code changes that wait for your approval.",
+  ],
+  [
+    "Backend development",
+    "I design APIs and databases, wire up job queues and connect real-time services, from WebSockets to Telegram bots.",
+  ],
+];
+---
+
+<Layout
+  title="Muhammad Waris · Full Stack Developer & AI Engineer"
+  desc="Muhammad Waris is a full-stack developer and AI engineer building web applications, developer tools and voice agents."
+>
+  <section id="home" data-chapter>
+    <div class="poster">
+      <h1>
+        <span>Muhammad</span>
+        <b>Waris</b>
+      </h1>
+      <div class="place">
+        <i data-lucide="globe"></i>Pakistan
+      </div>
+      <div class="role">
+        Full Stack Developer <br />
+        &amp; AI Engineer
+      </div>
+      <img class="range" src="/range.webp" width="2172" height="724" alt="" />
+      <img
+        class="waris"
+        src="/waris.webp"
+        alt="A print portrait of Muhammad Waris"
+        width="1254"
+        height="1254"
+        fetchpriority="high"
+      />
+      <a href="#work" class="flight">
+        See my work
+        <svg viewBox="0 0 210 110" fill="none" aria-hidden="true">
+          <path
+            d="M4 23C8 95 130 87 106 48C79 4 5 107 114 95Q151 93 174 65"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-dasharray="6 7"
+          />
+          <g
+            class="plane"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linejoin="round"
+          >
+            <path d="M144 34 204 5 185 63 170 43Z" fill="#fffae7" />
+            <path d="M204 5 164 40 163 58 174 47 170 43Z" fill="currentColor" />
+          </g>
+        </svg>
+      </a>
+      <a class="scroll" href="#work">
+        <i data-lucide="arrow-down"></i>Scroll to explore
+      </a>
+      <div class="signature" lang="ur" dir="rtl">
+        محمد وارث
+      </div>
+    </div>
+  </section>
+  <section id="work" data-chapter class="track">
+    {projects.map((p, i) => (
+      <div
+        id={"work-" + (i + 1)}
+        class="stop"
+        style={"top:" + 25 * i + "%"}
+      ></div>
+    ))}
+    <div class="stage">
+      <div class="topline">
+        <span>01 / Selected work</span>
+        <span>2026 · Project collection</span>
+      </div>
+      <div class="deck">
+        {projects.map((p, i) => (
+          <article
+            class:list={["post", { chosen: i === 0 }]}
+            style={"--tint:" + p.color + ";z-index:" + (5 - i)}
+            inert={i !== 0}
+          >
+            <div class="copy">
+              <div class="number">
+                0{i + 1} <em>of</em> 04
+              </div>
+              <h2>{p.name}</h2>
+              <h3>{p.type}</h3>
+              <p>{p.intro}</p>
+              {i === 2 && <strong>QR table ordering · In progress</strong>}
+              <div class="actions">
+                <a class="pill" href={"/" + p.name.toLowerCase() + "/"}>
+                  Open project <i data-lucide="arrow-up-right"></i>
+                </a>
+                {p.url && (
+                  <a href={p.url} target="_blank">
+                    {i === 0 ? "npm" : "Live site"} ↗
+                  </a>
+                )}
+                {p.repo && (
+                  <a href={profile + "/" + p.repo} target="_blank">
+                    GitHub ↗
+                  </a>
+                )}
+              </div>
+            </div>
+            <div class="slip" style={"z-index:" + (5 - i)}>
+              <a
+                class="stamp"
+                aria-label={"Read about " + p.name}
+                href={"/" + p.name.toLowerCase() + "/"}
+              >
+                <div class="art" style={"view-transition-name:plate" + i}>
+                  <img
+                    src={"/" + i + ".webp"}
+                    width="764"
+                    height="508"
+                    loading="lazy"
+                    alt=""
+                  />
+                </div>
+                <div class="stampFoot">
+                  <span>PK · 0{i + 1}</span>
+                  <span>{p.name}</span>
+                  <span lang="ur" dir="rtl">
+                    پاکستان
+                  </span>
+                </div>
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+      <div class="directory">
+        {projects.map((p, i) => (
+          <a href={"#work-" + (i + 1)}>{p.name}</a>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section id="about" class="chapter" data-chapter>
+    <div class="page">
+      <div class="topline">
+        <span>02 / About</span>
+      </div>
+      <div class="bio">
+        <figure>
+          <img
+            src="/studio.webp"
+            alt="Black-and-white portrait of Muhammad Waris"
+            loading="lazy"
+            width="960"
+            height="960"
+          />
+          <figcaption>Muhammad Waris</figcaption>
+        </figure>
+        <div>
+          <h2>Hi, I’m Waris.</h2>
+          <p>
+            I’m a full-stack developer and AI engineer who builds reliable,
+            user-focused web applications and developer tools. I enjoy turning
+            complex problems into clean, practical products, from the interface
+            to the systems behind it.
+          </p>
+          <p>
+            My AI work centres on intelligent coding assistants and multilingual
+            voice agents that make technology feel more natural and accessible.
+          </p>
+          <a class="career-link" href="#experience">
+            My experience <i data-lucide="arrow-down"></i>
+          </a>
+        </div>
+      </div>
+      <div class="stats">
+        {[
+          "Years of experience",
+          "Projects built",
+          "Tech stacks",
+          "Internship",
+        ].map((name, i) => (
+          <div>
+            {["2+", "20+", "20+", "1"][i]}
+            <small>{name}</small>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section id="experience" class="chapter" data-chapter aria-label="Experience">
+    <div class="page">
+      <div class="topline">
+        <span>03 / Experience</span>
+        <span>Islamabad, Pakistan</span>
+      </div>
+      <div class="employment">
+        <div class="employer">
+          <div class="dates">
+            <time datetime="2026-01">Jan 2026</time>
+            <span></span>
+            <time datetime="2026-04">Apr 2026</time>
+          </div>
+          <h2>
+            ITSOLERA <span>Pvt Ltd</span>
+          </h2>
+          <h3>Full Stack Developer Intern</h3>
+          <a class="career-link" href="/resume.pdf" target="_blank">
+            View résumé <i data-lucide="arrow-up-right"></i>
+          </a>
+        </div>
+        <div class="duties">
+          <h3>What I worked on</h3>
+          <dl>
+            <dt>Frontend</dt>
+            <dd>
+              I connected React components to REST APIs to load and update data.
+            </dd>
+            <dt>Backend</dt>
+            <dd>
+              I built Node.js and Express endpoints, added authentication and
+              worked with MongoDB.
+            </dd>
+            <dt>Team development</dt>
+            <dd>
+              I coordinated frontend and backend changes with my team using Git
+              and GitHub.
+            </dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="skills" class="chapter" data-chapter>
+    <div class="page">
+      <div class="topline">
+        <span>04 / Skills</span>
+        <span>Technical index</span>
+      </div>
+      <div class="spread">
+        <h2>
+          Tools of <br />
+          the trade.
+        </h2>
+        <div class="files">
+          {Object.entries(skills).map(([group, topics], i) => (
+            <details name="skill" open={i === 0}>
+              <summary>
+                <small>0{i + 1}</small>
+                {group}
+                <i data-lucide="plus"></i>
+              </summary>
+              <dl class="topics">
+                {Object.entries(topics).map(([topic, items]) => (
+                  <div>
+                    <dt>{topic}</dt>
+                    <dd>
+                      <ul>
+                        {items.map((item) => (
+                          <li>{item}</li>
+                        ))}
+                      </ul>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </details>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="services" class="chapter" data-chapter>
+    <div class="page">
+      <div class="topline">
+        <span>05 / Services</span>
+        <span>WarisCodes</span>
+      </div>
+      <h2>What I build.</h2>
+      {services.map(([name, body], i) => (
+        <div class="service">
+          <div class="glyph" aria-hidden="true">
+            <svg viewBox="0 0 80 80">
+              {i === 0
+                ? Array.from({ length: 3 }, (_, j) => (
+                    <path d={"M6 " + (24 + j * 16) + "l34 -17 34 17 -34 17Z"} />
+                  ))
+                : i === 1
+                  ? Array.from({ length: 8 }, (_, j) => (
+                      <ellipse
+                        cx="40"
+                        cy="40"
+                        rx="36"
+                        ry="14"
+                        transform={"rotate(" + j * 22.5 + " 40 40)"}
+                      />
+                    ))
+                  : Array.from({ length: 3 }, (_, j) => (
+                      <g transform={"translate(0 " + j * 18 + ")"}>
+                        <path d="M12 14v14a28 8 0 0 0 56 0V14" />
+                        <ellipse cx="40" cy="14" rx="28" ry="8" />
+                      </g>
+                    ))}
+            </svg>
+          </div>
+          <h3>{name}</h3>
+          <p>{body}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+  <section id="contact" class="chapter" data-chapter>
+    <div class="page">
+      <div class="topline">
+        <span>06 / Contact</span>
+        <a href="#home">Back to top ↑</a>
+      </div>
+      <div class="letter">
+        <div>
+          <h2>
+            Drop me <br />a line.
+          </h2>
+          <a class="email" href={"mailto:" + email}>
+            {email} ↗
+          </a>
+          <div class="social">
+            {Object.entries({
+              GitHub: profile,
+              LinkedIn: "https://www.linkedin.com/in/muhammad-waris-22644a393/",
+              Instagram: "https://www.instagram.com/wariss_1",
+            }).map(([label, url]) => (
+              <a href={url} target="_blank">
+                {label} ↗
+              </a>
+            ))}
+          </div>
+        </div>
+        <form>
+          <label>
+            Name
+            <input name="name" autocomplete="name" required maxlength="100" />
+          </label>
+          <label>
+            Email
+            <input type="email" name="email" autocomplete="email" required />
+          </label>
+          <label>
+            Phone (optional)
+            <input type="tel" name="phone" autocomplete="tel" />
+          </label>
+          <label>
+            Message
+            <textarea
+              name="message"
+              required
+              rows="3"
+              maxlength="5000"
+            ></textarea>
+          </label>
+          <button class="pill">
+            Send message <i data-lucide="send"></i>
+          </button>
+          <p role="status"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+  <script>
+    import "../home";
+  </script>
+</Layout>

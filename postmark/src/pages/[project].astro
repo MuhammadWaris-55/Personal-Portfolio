@@ -1,0 +1,174 @@
+---
+import Layout from "../Layout.astro";
+import Arrow from "../Arrow.astro";
+import { projects, profile, email } from "../projects";
+export function getStaticPaths() {
+  return projects.map((p, i) => ({
+    params: { project: p.name.toLowerCase() },
+    props: { p, i },
+  }));
+}
+const { p, i } = Astro.props;
+const next = projects[(i + 1) % projects.length];
+---
+
+<Layout title={p.name + " | " + p.type} desc={p.intro}>
+  <article class="page" style={"--accent:" + p.color}>
+    <div class="folio micro">
+      <a href={"/#work-" + (i + 1)}>← Selected work</a>
+      <span>Feature 0{i + 1} / 04</span>
+    </div>
+    <div class="opening">
+      <div>
+        <div class="micro label">{p.type}</div>
+        <h1>{p.name}</h1>
+        <p>{p.intro}</p>
+        <div class="actions">
+          {p.url && (
+            <a class="pill" href={p.url} target="_blank">
+              {i === 0 ? "View on npm" : "Live site"} <Arrow />
+            </a>
+          )}
+          {p.repo && (
+            <a class="line" href={profile + "/" + p.repo} target="_blank">
+              GitHub <Arrow />
+            </a>
+          )}
+          {!p.url && (
+            <a href={"mailto:" + email + "?subject=Greetly"} class="pill">
+              Ask about Greetly <Arrow />
+            </a>
+          )}
+        </div>
+      </div>
+      <div class="art">
+        <img
+          src={"/" + i + ".webp"}
+          width="764"
+          height="508"
+          style={"view-transition-name:plate" + i}
+          alt=""
+        />
+      </div>
+    </div>
+    <div class="spread ruled">
+      <div>
+        <h2>{p.headline}</h2>
+        <p>{p.story}</p>
+        {i === 2 && <strong>QR table ordering · In progress</strong>}
+        <p>{p.detail}</p>
+        <div class="tech">
+          <div class="micro">Built with</div>
+          {p.tech}
+        </div>
+      </div>
+      <div class="demo">
+        <div class="micro">
+          {
+            [
+              "Change request",
+              "Repository history",
+              "Voice preview",
+              "Screening room",
+            ][i]
+          }{" "}
+          / Interactive demo
+        </div>
+        {i === 0 && (
+          <div id="agent">
+            <div class="modes">
+              {["Agent", "Plan", "Ask"].map((mode, j) => (
+                <button aria-pressed={j === 0}>{mode}</button>
+              ))}
+            </div>
+            <h3>Rename the app to “Print”</h3>
+            <div id="diff">
+              <code>
+                config.ts
+                <br />
+                <del>− title: "Draft"</del>
+                <br />+ title: "Print"
+              </code>
+              <div class="choices">
+                <button>Reject</button>
+                <button>Approve</button>
+              </div>
+            </div>
+            <p role="status"></p>
+          </div>
+        )}
+        {i === 1 && (
+          <div id="paper">
+            <h3>Where’s the leak?</h3>
+            <p>
+              Inspect the earlier commit to see what deleting a line left
+              behind.
+            </p>
+            <code>
+              HEAD · Remove API key
+              <br />
+              No key in current file
+            </code>
+            <code>
+              Previous · Add client
+              <br />
+              <span class="blackout">API_KEY = ••••••••</span>
+            </code>
+            <button class="pill">Reveal finding</button>
+            <p role="status"></p>
+          </div>
+        )}
+        {i === 2 && (
+          <div id="voice">
+            <div class="modes">
+              <button aria-pressed="true">English</button>
+              <button aria-pressed="false" lang="ur" dir="rtl">
+                اردو
+              </button>
+            </div>
+            <div class="sound">
+              {Array.from({ length: 50 }, (_, k) => (
+                <i
+                  style={
+                    "height:" +
+                    (8 +
+                      Math.abs(Math.cos(k * 0.55) * Math.sin(k * 0.19)) * 90) +
+                    "%;animation-delay:-" +
+                    k * 0.11 +
+                    "s"
+                  }
+                />
+              ))}
+            </div>
+            <h3>Welcome! How can I help you?</h3>
+            <button class="pill">Play greeting</button>
+            <p role="status">Uses your device’s voices.</p>
+          </div>
+        )}
+        {i === 3 && (
+          <div>
+            <video
+              controls
+              muted
+              playsinline
+              preload="metadata"
+              aria-label="Silent geometric animation"
+              poster="/orbit.webp"
+              src="/orbit.mp4"
+            ></video>
+            <p>Silent animation · Use the timeline to jump between frames.</p>
+          </div>
+        )}
+      </div>
+    </div>
+    <div class="next ruled">
+      <div class="micro">Next feature</div>
+      <a href={"/" + next.name.toLowerCase() + "/"}>
+        {next.name} <Arrow />
+      </a>
+    </div>
+  </article>
+  <script>
+    import "../demos";
+  </script>
+</Layout>
